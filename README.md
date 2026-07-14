@@ -3,12 +3,12 @@
 `run_this_script.m` now includes an optional sign convention setting:
 
 ```matlab
-sign_convention = 'raw'; % 'raw' or 'interior_positive'
+sign_convention = 'interior_positive'; % 'raw' or 'interior_positive'
 ```
 
-`raw` keeps the sign defined by the directed connectivity file. Use
-`interior_positive` to flip the reported RCGFs when the scalar field at the RCM
-path centre is negative. The default is unchanged: `raw`.
+`interior_positive` flips the reported RCGFs when the scalar field at the RCM
+path centre is negative. Use `raw` to keep the sign defined by the directed
+connectivity file.
 
 Run tests with:
 

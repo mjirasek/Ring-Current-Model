@@ -57,7 +57,7 @@ end
 
 separation = 0.7; % distance of the current paths
 %  from the molecular plane. Use 0 for the single loop model.
-sign_convention = 'raw'; % 'raw' or 'interior_positive'
+sign_convention = 'interior_positive'; % 'raw' or 'interior_positive'
 show_ring_path = 0; % highlights the RCM in molecule
 show_spectator_atoms = 1; % highlights examined atoms
 
