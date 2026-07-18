@@ -42,7 +42,7 @@ if isequal(idx_file,0)
     disp('No connectivity file provided');
 else
     disp(['User selected ', fullfile(idx_path,idx_file)]);
-    idx = RCM_readmatrix(fullfile(idx_path,idx_file));
+    idx = RCM_readmatrix(fullfile(idx_path,idx_file),true);
 end
 
 msg3 = 'Select connectivity file';
