@@ -18,7 +18,7 @@ if isequal(NMR_file,0)
    disp('No NMR file provided');
 else
    disp(['User selected ', fullfile(NMR_path,NMR_file)]);
-   y = csvread(fullfile(NMR_path,NMR_file));
+   y = RCM_readmatrix(fullfile(NMR_path,NMR_file));
 end
 
 

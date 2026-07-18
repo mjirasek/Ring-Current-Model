@@ -11,8 +11,8 @@ end
 function testExtraMspecOutputDoesNotChangeRcgfComponents(testCase)
 repo_dir = testCase.TestData.repo_dir;
 xyz = read_xyz_coords(fullfile(repo_dir,'example_porphyrin.xyz'));
-conn = csvread(fullfile(repo_dir,'example_porphyrin_connectivity.csv'));
-idx = csvread(fullfile(repo_dir,'example_porphyrin_atom_numbers.csv'));
+conn = RCM_readmatrix(fullfile(repo_dir,'example_porphyrin_connectivity.csv'));
+idx = RCM_readmatrix(fullfile(repo_dir,'example_porphyrin_atom_numbers.csv'));
 
 [x1,y1,z1] = RCM(xyz,conn,idx,0.7);
 [x2,y2,z2,M_spec] = RCM(xyz,conn,idx,0.7);
@@ -38,6 +38,15 @@ verifyGreaterThan(testCase,reference_value,0);
 verifyLessThan(testCase,reverse_value,0);
 verifyEqual(testCase,sign_factor,1);
 verifyEqual(testCase,reverse_sign,-1);
+end
+
+function testReadmatrixCompatibilityConvertsBlanksToZero(testCase)
+repo_dir = testCase.TestData.repo_dir;
+idx = RCM_readmatrix(fullfile(repo_dir,'example_porphyrin_atom_numbers.csv'));
+
+verifyEqual(testCase,idx(7,1),0);
+verifyEqual(testCase,idx(7,2),0);
+verifyEqual(testCase,idx(7,3),24);
 end
 
 function xyz = read_xyz_coords(filename)
