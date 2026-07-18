@@ -42,7 +42,8 @@ if isequal(idx_file,0)
     disp('No connectivity file provided');
 else
     disp(['User selected ', fullfile(idx_path,idx_file)]);
-    idx = RCM_readmatrix(fullfile(idx_path,idx_file),true);
+    idx = readmatrix(fullfile(idx_path,idx_file));
+    idx(isnan(idx)) = 0; % preserve blank atom-list entries as zero
 end
 
 msg3 = 'Select connectivity file';
@@ -52,7 +53,7 @@ if isequal(conn_file,0)
     disp('No connectivity file provided');
 else
     disp(['User selected ', fullfile(conn_path,conn_file)]);
-    conn = RCM_readmatrix(fullfile(conn_path,conn_file));
+    conn = readmatrix(fullfile(conn_path,conn_file));
 end
 
 separation = 0.7; % distance of the current paths

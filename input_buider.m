@@ -36,7 +36,7 @@ if show_connectivity
         disp('No connectivity file provided');
     else
         disp(['User selected ', fullfile(conn_path,conn_file)]);
-        conn = RCM_readmatrix(fullfile(conn_path,conn_file));
+        conn = readmatrix(fullfile(conn_path,conn_file));
     end
 else
 end
@@ -206,7 +206,8 @@ if show_spectator_atoms % show spectator atoms
         disp('No connectivity file provided');
     else
         disp(['User selected ', fullfile(idx_path,idx_file)]);
-        idx = RCM_readmatrix(fullfile(idx_path,idx_file),true);
+        idx = readmatrix(fullfile(idx_path,idx_file));
+        idx(isnan(idx)) = 0; % preserve blank atom-list entries as zero
         color_list = [... % coloring for spectator atoms
             0.1255,0.4667,0.7098;
             0.9608,0.4941,0.1255;
